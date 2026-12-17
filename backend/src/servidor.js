@@ -1,16 +1,21 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
+import { rutasBaseDatos } from "./rutas/baseDatos.rutas.js";
 
 const aplicacion = express();
 const puerto = Number(process.env.PUERTO || 3000);
 
-aplicacion.use(cors({ origin: process.env.ORIGEN_FRONTEND || "http://localhost:5173" }));
+aplicacion.use(
+  cors({ origin: process.env.ORIGEN_FRONTEND || "http://localhost:5173" }),
+);
 aplicacion.use(express.json());
 
 aplicacion.get("/api/salud", (req, res) => {
   res.json({ mensaje: "HidratateApp API funcionando" });
 });
+
+aplicacion.use("/api/base-datos", rutasBaseDatos);
 
 aplicacion.use((req, res) => {
   res.status(404).json({ mensaje: "Ruta no encontrada" });

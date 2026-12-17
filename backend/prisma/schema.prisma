@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  administrador
+  usuario
+}
+
+model Usuario {
+  id                  String    @id @default(uuid()) @db.Uuid
+  nombre              String    @db.VarChar(60)
+  correo              String    @unique @db.VarChar(120)
+  contrasena          String    @db.VarChar(255)
+  rol                 Rol       @default(usuario)
+  activo              Boolean   @default(true)
+  meta                Int       @default(2000)
+  recordatorios       Boolean   @default(false)
+  minutosRecordatorio Int       @default(60)
+  consumos            Consumo[]
+}
+
+model Consumo {
+  id         String   @id @default(uuid()) @db.Uuid
+  usuarioId  String   @db.Uuid
+  cantidad   Int
+  fecha      DateTime @default(now())
+  usuario    Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, fecha])
+}
