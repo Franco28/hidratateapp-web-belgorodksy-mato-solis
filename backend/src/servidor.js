@@ -2,13 +2,13 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { rutasBaseDatos } from "./rutas/baseDatos.rutas.js";
+import { rutasAutenticacion } from "./rutas/autenticacion.rutas.js";
+import { verificarConfiguracionJwt } from "./utilidades/tokens.js";
 
 const aplicacion = express();
 const puerto = Number(process.env.PUERTO || 3000);
 
-aplicacion.use(
-  cors({ origin: process.env.ORIGEN_FRONTEND || "http://localhost:5173" }),
-);
+aplicacion.use(cors({ origin: process.env.ORIGEN_FRONTEND || "http://localhost:5173" }));
 aplicacion.use(express.json());
 
 aplicacion.get("/api/salud", (req, res) => {
@@ -16,10 +16,13 @@ aplicacion.get("/api/salud", (req, res) => {
 });
 
 aplicacion.use("/api/base-datos", rutasBaseDatos);
+aplicacion.use("/api/autenticacion", rutasAutenticacion);
 
 aplicacion.use((req, res) => {
   res.status(404).json({ mensaje: "Ruta no encontrada" });
 });
+
+verificarConfiguracionJwt();
 
 aplicacion.listen(puerto, () => {
   console.log(`API disponible en http://localhost:${puerto}`);
