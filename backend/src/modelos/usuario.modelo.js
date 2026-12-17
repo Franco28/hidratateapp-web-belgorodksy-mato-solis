@@ -11,3 +11,23 @@ export function buscarUsuarioPorCorreo(correo) {
 export function buscarUsuarioPorId(id) {
   return baseDatos.usuario.findUnique({ where: { id }, select: camposUsuario });
 }
+
+export function listarUsuarios() {
+  return baseDatos.usuario.findMany({ select: camposUsuario, orderBy: { nombre: "asc" } });
+}
+
+export function crearUsuario(datos) {
+  return baseDatos.usuario.create({ data: datos, select: camposUsuario });
+}
+
+export function actualizarUsuario(id, datos) {
+  return baseDatos.usuario.update({ where: { id }, data: datos, select: camposUsuario });
+}
+
+export function eliminarUsuario(id) {
+  return baseDatos.usuario.delete({ where: { id } });
+}
+
+export function contarAdministradoresActivos() {
+  return baseDatos.usuario.count({ where: { rol: "administrador", activo: true } });
+}
