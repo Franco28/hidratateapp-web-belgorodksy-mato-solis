@@ -56,13 +56,13 @@ export function Usuarios() {
     setFormularioVisible(true);
   }
 
-  function guardarUsuario(evento) {
+  async function guardarUsuario(evento) {
     evento.preventDefault();
     try {
       if (idEdicion) {
-        modificarUsuario(idEdicion, formulario);
+        await modificarUsuario(idEdicion, formulario);
       } else {
-        crearUsuario(formulario);
+        await crearUsuario(formulario);
       }
       cerrarFormulario();
     } catch (problema) {
@@ -76,7 +76,7 @@ export function Usuarios() {
     );
     if (!confirmado) return;
     try {
-      eliminarUsuario(usuario.id);
+      await eliminarUsuario(usuario.id);
     } catch (problema) {
       mostrarError(problema.message);
     }

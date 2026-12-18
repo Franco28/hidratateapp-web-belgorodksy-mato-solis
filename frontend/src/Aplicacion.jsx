@@ -8,7 +8,8 @@ import { Configuracion } from "./paginas/Configuracion.jsx";
 import { Usuarios } from "./paginas/Usuarios.jsx";
 
 function RutaPrivada({ children, soloAdministrador = false }) {
-  const { usuarioActual } = usarAplicacion();
+  const { usuarioActual, cargandoSesion } = usarAplicacion();
+  if (cargandoSesion) return <p className="pantalla-cargando">Comprobando sesión...</p>;
   if (!usuarioActual) return <Navigate to="/ingreso" replace />;
   if (soloAdministrador && usuarioActual.rol !== "administrador") {
     return <Navigate to="/" replace />;

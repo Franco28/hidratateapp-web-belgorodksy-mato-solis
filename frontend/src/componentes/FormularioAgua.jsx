@@ -8,9 +8,9 @@ export function FormularioAgua() {
   const [cantidadPersonalizada, setCantidadPersonalizada] = useState("");
   const [error, setError] = useState("");
 
-  function registrarAgua(cantidad) {
+  async function registrarAgua(cantidad) {
     try {
-      agregarConsumo(cantidad);
+      await agregarConsumo(cantidad);
       setError("");
       const sonido = new Audio("/audio/agua_agregar.wav");
       sonido.volume = 0.3;
@@ -22,9 +22,9 @@ export function FormularioAgua() {
     }
   }
 
-  function agregarCantidadPersonalizada(evento) {
+  async function agregarCantidadPersonalizada(evento) {
     evento.preventDefault();
-    if (registrarAgua(Number(cantidadPersonalizada))) {
+    if (await registrarAgua(Number(cantidadPersonalizada))) {
       setCantidadPersonalizada("");
     }
   }

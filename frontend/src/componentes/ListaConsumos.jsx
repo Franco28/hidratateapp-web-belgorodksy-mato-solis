@@ -8,7 +8,7 @@ export function ListaConsumos({ consumos, titulo = "Consumos registrados" }) {
   async function quitarConsumo(id) {
     if (!(await confirmarEliminacion("Se eliminará este consumo."))) return;
     try {
-      eliminarConsumo(id);
+      await eliminarConsumo(id);
       const sonido = new Audio("/audio/agua_eliminar.wav");
       sonido.volume = 0.2;
       sonido.play().catch(() => {});

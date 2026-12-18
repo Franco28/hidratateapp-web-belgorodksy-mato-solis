@@ -11,12 +11,13 @@ export function Ingreso() {
 
   if (usuarioActual) return <Navigate to="/" replace />;
 
-  function iniciarSesion(evento) {
+  async function iniciarSesion(evento) {
     evento.preventDefault();
-    if (ingresar(correo, contrasena)) {
+    try {
+      await ingresar(correo, contrasena);
       navegar("/");
-    } else {
-      mostrarError("Correo o contraseña incorrectos, o cuenta desactivada.");
+    } catch (error) {
+      mostrarError(error.message);
     }
   }
 

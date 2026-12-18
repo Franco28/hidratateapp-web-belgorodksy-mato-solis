@@ -11,10 +11,10 @@ export function Configuracion() {
   const [minutos, setMinutos] = useState(usuarioActual.minutosRecordatorio);
   const [error, setError] = useState("");
 
-  function guardar(evento) {
+  async function guardar(evento) {
     evento.preventDefault();
     try {
-      guardarConfiguracion(nombre, meta, recordatorios, minutos);
+      await guardarConfiguracion(nombre, meta, recordatorios, minutos);
       setError("");
     } catch (problema) {
       setError(problema.message);
