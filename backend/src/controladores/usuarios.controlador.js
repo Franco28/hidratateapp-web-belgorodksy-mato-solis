@@ -3,6 +3,7 @@ import {
   crearUsuario, actualizarUsuario, eliminarUsuario, contarAdministradoresActivos,
 } from "../modelos/usuario.modelo.js";
 import { cifrarContrasena } from "../utilidades/contrasenas.js";
+import { esUltimoAdministrador, cambioPropioProhibido } from "../utilidades/reglasUsuarios.js";
 
 export async function obtenerUsuarios(req, res, next) {
   try {
@@ -37,11 +38,11 @@ export async function editarUsuario(req, res, next) {
     if (correoEnUso && correoEnUso.id !== usuario.id) {
       return res.status(409).json({ mensaje: "El correo ya está registrado" });
     }
-    if (usuario.id === req.usuario.id && (!activo || rol !== "administrador")) {
+    if (cambioPropioProhibido(usuario.id, req.usuario.id, rol, activo)) {
       return res.status(403).json({ mensaje: "No podés desactivar tu cuenta ni quitarte el rol administrador" });
     }
     if (usuario.rol === "administrador" && usuario.activo && (!activo || rol !== "administrador")) {
-      if (await contarAdministradoresActivos() <= 1) {
+      if (esUltimoAdministrador(usuario, await contarAdministradoresActivos())) {
         return res.status(409).json({ mensaje: "Debe quedar al menos un administrador activo" });
       }
     }
@@ -62,7 +63,7 @@ export async function quitarUsuario(req, res, next) {
     if (usuario.id === req.usuario.id) {
       return res.status(403).json({ mensaje: "No podés eliminar tu propia cuenta" });
     }
-    if (usuario.rol === "administrador" && usuario.activo && await contarAdministradoresActivos() <= 1) {
+    if (esUltimoAdministrador(usuario, await contarAdministradoresActivos())) {
       return res.status(409).json({ mensaje: "Debe quedar al menos un administrador activo" });
     }
     await eliminarUsuario(usuario.id);
