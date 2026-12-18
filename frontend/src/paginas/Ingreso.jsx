@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import { CampoContrasena } from "../componentes/CampoContrasena.jsx";
 import { usarAplicacion } from "../contexto/ContextoAplicacion.jsx";
 import { mostrarError } from "../utilidades/notificaciones.js";
 
@@ -59,9 +60,8 @@ export function Ingreso() {
               required
             />
             <label htmlFor="contrasena">Contraseña</label>
-            <input
+            <CampoContrasena
               id="contrasena"
-              type="password"
               value={contrasena}
               autoComplete="current-password"
               onChange={(evento) => setContrasena(evento.target.value)}

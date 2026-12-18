@@ -346,6 +346,37 @@ input, select {
   color: #233c5e;
 }
 
+.campo-contrasena {
+  position: relative;
+  min-width: 0;
+}
+
+.campo-contrasena input {
+  padding-right: 48px;
+}
+
+.campo-contrasena input::-ms-reveal {
+  display: none;
+}
+
+.campo-contrasena button {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #526783;
+}
+
+.campo-contrasena button:hover,
+.campo-contrasena button:focus-visible {
+  background: #eef5ff;
+  color: #086ac7;
+}
+
 .boton-principal {
   border: 0;
   background: #1976d2;
@@ -682,7 +713,7 @@ input, select {
   font-size: 14px;
 }
 
-.formulario-vertical button {
+.formulario-vertical > button {
   margin-top: 10px;
 }
 

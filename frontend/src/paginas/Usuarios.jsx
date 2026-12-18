@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CampoContrasena } from "../componentes/CampoContrasena.jsx";
 import { usarAplicacion } from "../contexto/ContextoAplicacion.jsx";
 import { confirmarEliminacion, mostrarError } from "../utilidades/notificaciones.js";
 
@@ -135,9 +136,9 @@ export function Usuarios() {
             </div>
             <div className="campo">
               <label htmlFor="clave-usuario">Contraseña</label>
-              <input
+              <CampoContrasena
+                key={idEdicion ?? "nuevo"}
                 id="clave-usuario"
-                type="password"
                 autoComplete="new-password"
                 value={formulario.contrasena}
                 minLength="8"
