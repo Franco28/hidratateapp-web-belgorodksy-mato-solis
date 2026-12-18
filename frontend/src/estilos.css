@@ -14,7 +14,9 @@ body {
   min-width: 320px;
 }
 
-button, input, select {
+button,
+input,
+select {
   font: inherit;
 }
 
@@ -23,11 +25,14 @@ button {
 }
 
 button:disabled {
-  opacity: .5;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid #86baf8;
   outline-offset: 2px;
 }
@@ -37,7 +42,9 @@ a {
   color: inherit;
 }
 
-h1, h2, p {
+h1,
+h2,
+p {
   margin-top: 0;
 }
 
@@ -337,7 +344,8 @@ p {
   flex: 1;
 }
 
-input, select {
+input,
+select {
   width: 100%;
   border: 1px solid #cad8e9;
   background: #fff;
@@ -546,7 +554,8 @@ input, select {
   margin: 0;
 }
 
-.formulario-configuracion label, .campo label {
+.formulario-configuracion label,
+.campo label {
   font-weight: bold;
   font-size: 14px;
 }
@@ -621,12 +630,14 @@ input, select {
   background: #f4f8ff;
 }
 
-.tabla-usuarios th, .tabla-usuarios td {
+.tabla-usuarios th,
+.tabla-usuarios td {
   padding: 15px;
   border-bottom: 1px solid #e7edf6;
 }
 
-.tabla-usuarios td:first-child strong, .tabla-usuarios td:first-child small {
+.tabla-usuarios td:first-child strong,
+.tabla-usuarios td:first-child small {
   display: block;
 }
 
@@ -740,135 +751,237 @@ input, select {
 }
 
 @media (max-width: 1100px) {
-.cuadricula-inicio {
+  .cuadricula-inicio {
     grid-template-columns: 1fr;
   }
 
-.columna {
+  .columna {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 750px) {
-.aplicacion {
+  .aplicacion {
     display: block;
   }
 
-.barra-lateral {
+  .barra-lateral {
     position: static;
     width: 100%;
     height: auto;
-    padding: 15px;
+    padding: 8px 10px;
+    border-right: 0;
   }
 
-.barra-lateral > .marca, .barra-lateral > .subtitulo-menu, .pie-menu {
+  .barra-lateral > .marca,
+  .barra-lateral > .subtitulo-menu,
+  .pie-menu {
     display: none;
   }
 
-.enlaces-menu {
+  .enlaces-menu {
     display: flex;
-    overflow-x: auto;
-    gap: 5px;
+    flex-wrap: wrap;
+    gap: 4px;
   }
 
-.enlace-menu {
-    padding: 10px;
-    white-space: nowrap;
-    font-size: 14px;
+  .enlace-menu {
+    flex: 1 0 auto;
+    padding: 14px 4px;
+    text-align: center;
+    font-size: clamp(13px, 3.8vw, 15px);
   }
 
-.marca-movil {
+  .marca-movil {
     display: flex;
+    flex-shrink: 0;
+    font-size: clamp(17px, 5.3vw, 20px);
   }
 
-.barra-superior {
+  .barra-superior {
     justify-content: space-between;
-    gap: 10px;
-    padding: 12px 18px;
+    gap: 8px;
+    padding: 4px 15px 8px;
     font-size: 12px;
+    overflow-wrap: anywhere;
   }
 
-.boton-salir-movil {
+  .boton-salir-movil {
     display: block;
-    padding: 6px;
+    min-width: 44px;
+    font-size: 14px;
+    text-align: center;
   }
 
-.contenido {
-    padding: 20px 15px;
+  .boton-principal,
+  .boton-secundario,
+  .boton-eliminar,
+  .boton-salir-movil,
+  .cuentas-prueba button,
+  select {
+    min-height: 44px;
   }
 
-h1 {
+  .contenido {
+    padding: 16px 15px;
+  }
+
+  h1 {
     font-size: 26px;
+    overflow-wrap: anywhere;
   }
 
-.encabezado-pagina {
-    align-items: start;
+  .encabezado-pagina {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 16px;
   }
 
-.fecha-actual {
+  .fecha-actual {
     display: none;
   }
 
-.tarjeta {
-    padding: 17px;
+  .tarjeta {
+    padding: 16px;
   }
 
-.circulo-progreso {
-    height: 235px;
-    width: 235px;
+  .cuadricula-inicio,
+  .columna,
+  .resumen-doble {
+    gap: 14px;
   }
 
-.centro-circulo {
-    height: 195px;
-    width: 195px;
+  .circulo-progreso {
+    width: clamp(180px, 50vw, 235px);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 4px 0 12px;
   }
 
-.botones-cantidad {
+  .centro-circulo {
+    width: 84%;
+    height: 84%;
+    gap: 4px;
+  }
+
+  .icono-agua {
+    width: 40px;
+    height: 40px;
+  }
+
+  .botones-cantidad {
     grid-template-columns: repeat(2, 1fr);
+    margin-top: 12px;
   }
 
-.resumen-doble {
-    grid-template-columns: 1fr 1fr;
+  .botones-cantidad button {
+    min-height: 50px;
+    padding: 10px 5px;
   }
 
-.formulario-usuarios {
+  .tarjeta-resumen strong {
+    font-size: 20px;
+  }
+
+  .grafico-semana {
+    gap: 4px;
+  }
+
+  .dia-grafico {
+    padding: 0;
+  }
+
+  .dia-grafico > span:first-child {
+    white-space: normal;
+    font-size: clamp(11px, 3.2vw, 12px);
+    max-width: 5.25ch;
+    overflow-wrap: anywhere;
+  }
+
+  .filtro-fecha {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .formulario-configuracion button {
+    justify-self: stretch;
+  }
+
+  .opcion-checkbox input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .formulario-usuarios {
     grid-template-columns: 1fr;
   }
 
-.acciones-formulario {
+  .acciones-formulario {
     grid-column: auto;
+    flex-wrap: wrap;
   }
 
-.titulo-con-busqueda {
+  .acciones-formulario button,
+  .acciones-tabla button {
+    flex: 1 0 auto;
+    padding-inline: 10px;
+  }
+
+  .titulo-con-busqueda {
     align-items: stretch;
     flex-direction: column;
   }
 
-.titulo-con-busqueda input {
+  .titulo-con-busqueda input {
     max-width: none;
   }
 
-.tabla-usuarios {
-    min-width: 590px;
+  .tabla-usuarios thead {
+    position: absolute;
+    clip-path: inset(50%);
   }
 
-.pantalla-ingreso {
+  .tabla-usuarios tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid #e7edf6;
+  }
+
+  .tabla-usuarios td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-usuarios td:first-child,
+  .tabla-usuarios td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .pantalla-ingreso {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
-.presentacion-ingreso {
-    padding: 24px;
+  .presentacion-ingreso {
+    padding: 18px 24px;
   }
 
-.presentacion-ingreso h1, .presentacion-ingreso p, .ilustracion-ingreso {
+  .presentacion-ingreso h1,
+  .presentacion-ingreso p,
+  .ilustracion-ingreso {
     display: none;
   }
 
-.sector-ingreso {
-    padding: 25px 15px;
+  .sector-ingreso {
+    padding: 18px 15px;
   }
 
-.tarjeta-ingreso {
-    padding: 25px;
+  .tarjeta-ingreso {
+    padding: 20px;
   }
 }
