@@ -34,6 +34,7 @@ export function Menu() {
           <img className="logo" src="/imagenes/icono.png" alt="" />
           <strong>HidratateApp</strong>
         </div>
+        <button className="boton-salir boton-salir-movil" type="button" onClick={cerrarSesion}>Salir</button>
         <p className="subtitulo-menu">REGISTRO DE AGUA</p>
         <nav className="enlaces-menu" aria-label="Menú principal">
           <NavLink end to="/" className={({ isActive }) => isActive ? "enlace-menu seleccionado" : "enlace-menu"}>
@@ -59,12 +60,7 @@ export function Menu() {
       </aside>
       <div className="contenido-general">
         <header className="barra-superior">
-          <div className="marca marca-movil">
-            <img className="logo" src="/imagenes/icono.png" alt="" />
-            <strong>HidratateApp</strong>
-          </div>
           <span>Hola, {usuarioActual.nombre}</span>
-          <button className="boton-salir boton-salir-movil" type="button" onClick={cerrarSesion}>Salir</button>
         </header>
         <main className="contenido">
           <Aviso />
