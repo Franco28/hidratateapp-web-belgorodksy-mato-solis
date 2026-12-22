@@ -8,7 +8,6 @@ const formularioVacio = {
   correo: "",
   contrasena: "",
   rol: "usuario",
-  activo: true,
 };
 
 export function Usuarios() {
